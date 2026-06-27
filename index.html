@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Convivencia Escolar — Colegio San Agustin Quellon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--azul:#14335f;--azul2:#1b4480;--azul3:#2558a8;--dorado:#c9a84c;--dorado3:#fdf3d8;--crema:#fafaf8;--gris:#f2f2ef;--gris2:#e5e5e0;--txt:#1a2234;--txt2:#4a5568;--txt3:#718096;--verde:#0a5c3a;--verde2:#e6f4ee;--verde3:#7ecda0;--r1t:#7a2d1e;--r1:#fff3f0;--r1b:#ffb8aa;--r2t:#6b1212;--r2:#ffeaea;--r2b:#ff9090;--sidebar:265px;--header:68px;--r:10px;--rl:16px}
+html{scroll-behavior:smooth}
+body{font-family:"Plus Jakarta Sans",sans-serif;background:var(--crema);color:var(--txt);font-size:15px;line-height:1.65;min-height:100vh}
+.hdr{position:fixed;top:0;left:0;right:0;z-index:200;height:var(--header);background:var(--azul);border-bottom:3px solid var(--dorado);display:flex;align-items:center;gap:14px;padding:0 24px}
+.logo{height:44px;width:auto;border-radius:50%;object-fit:cover;flex-shrink:0;filter:drop-shadow(0 2px 8px rgba(0,0,0,.4))}
+.logo-fb{width:44px;height:44px;border-radius:50%;background:var(--dorado);display:none;align-items:center;justify-content:center;font-family:"Cormorant Garamond",serif;font-weight:700;font-size:17px;color:var(--azul);flex-shrink:0}
+.hdr-txt{flex:1}
+.hdr-txt h1{font-family:"Cormorant Garamond",serif;font-size:18px;font-weight:600;color:#fff;line-height:1.1}
+.hdr-txt p{font-size:11px;color:rgba(255,255,255,.5);margin-top:1px}
+.btn-den{background:var(--dorado);color:var(--azul);border:none;border-radius:8px;padding:9px 16px;font-family:"Plus Jakarta Sans",sans-serif;font-weight:600;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:7px;text-decoration:none;white-space:nowrap;flex-shrink:0;transition:opacity .15s}
+.btn-den:hover{opacity:.85}
+.ham{display:none;align-items:center;justify-content:center;width:36px;height:36px;background:rgba(255,255,255,.12);border-radius:7px;border:none;cursor:pointer;margin-right:4px}
+.ham svg{width:20px;height:20px;color:#fff}
+.sidebar{position:fixed;top:var(--header);left:0;bottom:0;width:var(--sidebar);background:#fff;border-right:1px solid var(--gris2);overflow-y:auto;z-index:150;padding:14px 0 48px}
+.sidebar::-webkit-scrollbar{width:3px}
+.sidebar::-webkit-scrollbar-thumb{background:var(--gris2);border-radius:4px}
+.nlabel{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--txt3);padding:16px 20px 5px}
+.na{display:flex;align-items:center;gap:10px;padding:9px 20px;color:var(--txt2);font-size:13.5px;border-left:3px solid transparent;text-decoration:none;transition:all .12s;cursor:pointer}
+.na:hover{background:var(--gris);color:var(--azul)}
+.na.active{background:var(--gris);color:var(--azul);border-left-color:var(--azul);font-weight:500}
+.na svg{width:16px;height:16px;flex-shrink:0;opacity:.6}
+.na.active svg{opacity:1}
+.nsep{border:none;border-top:1px solid var(--gris2);margin:6px 14px}
+.sb-foot{padding:14px 18px;border-top:1px solid var(--gris2);margin-top:10px}
+.sb-foot p{font-size:10.5px;color:var(--txt3);margin-bottom:6px}
+.lp{display:inline-block;background:var(--gris);color:var(--azul);font-size:10px;font-weight:500;padding:2px 7px;border-radius:20px;margin:2px 2px 0 0;border:1px solid var(--gris2)}
+.ovl{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:100}
+.ovl.show{display:block}
+.main{margin-left:var(--sidebar);padding-top:var(--header);min-height:100vh}
+.sec{display:none;padding:38px 44px 72px;max-width:920px;animation:fi .22s ease}
+.sec.active{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.stag{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--azul3);margin-bottom:7px}
+.stitle{font-family:"Cormorant Garamond",serif;font-size:32px;font-weight:600;color:var(--azul);line-height:1.15;margin-bottom:8px}
+.sdesc{font-size:14px;color:var(--txt2);line-height:1.65;max-width:680px}
+.shdr{border-bottom:1px solid var(--gris2);padding-bottom:22px;margin-bottom:30px}
+.hero{background:linear-gradient(135deg,var(--azul) 0%,var(--azul2) 100%);border-radius:var(--rl);padding:40px;margin-bottom:18px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;right:-20px;top:-20px;width:200px;height:200px;border-radius:50%;background:rgba(201,168,76,.12)}
+.hbadge{display:inline-flex;align-items:center;gap:6px;background:var(--dorado);color:var(--azul);font-size:11px;font-weight:700;padding:4px 11px;border-radius:20px;margin-bottom:14px}
+.hero h2{font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:600;color:#fff;line-height:1.25;margin-bottom:10px}
+.hero p{font-size:14px;color:rgba(255,255,255,.72);max-width:540px;line-height:1.7}
+.foto-col{width:100%;border-radius:var(--rl);max-height:220px;object-fit:cover;object-position:center 60%;display:block;box-shadow:0 4px 24px rgba(20,51,95,.18);margin-bottom:18px}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:18px}
+.qcard{background:#fff;border:1px solid var(--gris2);border-radius:var(--r);padding:18px;cursor:pointer;transition:box-shadow .15s,border-color .15s;display:flex;flex-direction:column;gap:10px}
+.qcard:hover{box-shadow:0 4px 20px rgba(20,51,95,.1);border-color:#bdd0e8}
+.qico{width:36px;height:36px;border-radius:8px;background:var(--gris);display:flex;align-items:center;justify-content:center}
+.qico svg{width:20px;height:20px;color:var(--azul3)}
+.qcard h3{font-size:14px;font-weight:600;color:var(--azul)}
+.qcard p{font-size:13px;color:var(--txt2);line-height:1.55}
+.lrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.ltag{background:var(--gris);color:var(--azul);font-size:11.5px;font-weight:500;padding:5px 12px;border-radius:20px;border:1px solid var(--gris2)}
+.mvcards{display:flex;flex-direction:column;gap:12px;margin-bottom:28px}
+.mvc{background:#fff;border:1px solid var(--gris2);border-left:4px solid var(--azul);border-radius:var(--r);padding:20px 22px}
+.mvc h3{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--azul3);margin-bottom:8px}
+.mvc p{font-size:14px;color:var(--txt);line-height:1.75}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px}
+.tc{background:#fff;border:1px solid var(--gris2);border-radius:var(--r);padding:18px 14px;text-align:center;transition:box-shadow .15s}
+.tc:hover{box-shadow:0 4px 16px rgba(20,51,95,.1)}
+.av{width:50px;height:50px;border-radius:50%;background:var(--azul);color:#fff;display:flex;align-items:center;justify-content:center;font-family:"Cormorant Garamond",serif;font-size:17px;font-weight:700;margin:0 auto 12px}
+.av.d{background:var(--dorado);color:var(--azul)}.av.v{background:var(--verde);color:#fff}
+.tc h4{font-size:13px;font-weight:600;color:var(--txt);margin-bottom:3px;line-height:1.3}
+.tc p{font-size:12px;color:var(--txt2);margin-bottom:6px}
+.rp{display:inline-block;background:var(--gris);color:var(--azul);font-size:11px;font-weight:500;padding:3px 9px;border-radius:20px}
+.sinp{width:100%;padding:12px 16px;border-radius:8px;border:1px solid var(--gris2);font-family:"Plus Jakarta Sans",sans-serif;font-size:14px;background:#fff;outline:none;transition:border-color .15s;color:var(--txt)}
+.sinp:focus{border-color:var(--azul3);box-shadow:0 0 0 3px rgba(37,88,168,.1)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 18px}
+.chip{padding:7px 15px;border-radius:20px;font-size:12.5px;font-weight:500;cursor:pointer;border:1px solid transparent;transition:all .12s;font-family:"Plus Jakarta Sans",sans-serif}
+.chip.sel{background:var(--azul);color:#fff;border-color:var(--azul)}
+.cl{background:var(--r1);color:var(--r1t);border-color:var(--r1b)}
+.cg{background:var(--r2);color:var(--r2t);border-color:var(--r2b)}
+.cmg{background:#8b0000;color:#fff;border-color:#5c0000}
+.falta{background:#fff;border:1px solid var(--gris2);border-radius:var(--r);margin-bottom:8px;overflow:hidden;transition:box-shadow .15s}
+.falta:hover{box-shadow:0 2px 12px rgba(20,51,95,.08)}
+.fhdr{display:flex;align-items:center;gap:12px;padding:13px 18px;cursor:pointer;user-select:none}
+.fb{font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;white-space:nowrap;flex-shrink:0}
+.bl{background:var(--r1);color:var(--r1t);border:1px solid var(--r1b)}
+.bg{background:var(--r2);color:var(--r2t);border:1px solid var(--r2b)}
+.bmg{background:#8b0000;color:#ffe0e0;border:1px solid #5c0000}
+.ftxt{flex:1;font-size:14px;color:var(--txt);line-height:1.45}
+.fchv{color:var(--txt3);transition:transform .2s;flex-shrink:0}
+.fbody{display:none;padding:12px 18px 16px;font-size:13.5px;color:var(--txt2);border-top:1px solid var(--gris2);line-height:1.65}
+.falta.open .fbody{display:block}
+.falta.open .fchv{transform:rotate(180deg)}
+.srow{display:flex;gap:12px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--gris2);flex-wrap:wrap}
+.scol{flex:1;min-width:170px}
+.scol h5{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--txt3);margin-bottom:4px}
+.scol p{font-size:13px;color:var(--txt2)}
+#nores{display:none;text-align:center;padding:48px 20px;color:var(--txt3);font-size:14px}
+.tnav{display:flex;gap:4px;border-bottom:2px solid var(--gris2);margin-bottom:24px}
+.tbtn{padding:9px 18px;font-size:13.5px;font-weight:500;color:var(--txt2);cursor:pointer;border:none;background:none;border-bottom:2px solid transparent;margin-bottom:-2px;font-family:"Plus Jakarta Sans",sans-serif;transition:color .12s,border-color .12s}
+.tbtn.active{color:var(--azul);border-bottom-color:var(--azul)}
+.tpane{display:none}.tpane.active{display:block;animation:fi .2s ease}
+.rlist{list-style:none}
+.ri{display:flex;gap:11px;padding:12px 0;border-bottom:1px solid var(--gris2);font-size:14px;line-height:1.6}
+.ri:last-child{border-bottom:none}
+.rdot{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.dd{background:var(--verde2)}.dd svg{width:13px;height:13px;color:var(--verde)}
+.ddb{background:#fff0e8}.ddb svg{width:13px;height:13px;color:#c46e1a}
+.prohb{background:#fff;border:1px solid var(--gris2);border-radius:var(--r);padding:20px 24px;margin-bottom:12px}
+.prohb h3{font-size:14px;font-weight:600;color:var(--azul);margin-bottom:10px;display:flex;align-items:center;gap:7px}
+.prohb h3 svg{width:16px;height:16px;color:#c03030}
+.prohb ul{padding-left:18px}
+.prohb li{font-size:14px;color:var(--txt);line-height:1.7;margin-bottom:4px}
+.pwarn{background:#fff8e1;border:1px solid #e6c800;border-radius:8px;padding:12px 16px;font-size:13px;color:#5c4200;margin-bottom:18px;display:flex;gap:8px}
+.pwarn svg{width:18px;height:18px;flex-shrink:0;color:#e6a000;margin-top:1px}
+.proto{background:#fff;border:1px solid var(--gris2);border-radius:var(--r);margin-bottom:10px;overflow:hidden}
+.phdr{display:flex;align-items:center;gap:14px;padding:16px 20px;cursor:pointer;user-select:none}
+.pico{width:38px;height:38px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:var(--gris)}
+.pico svg{width:20px;height:20px;color:var(--azul)}
+.pinfo h3{font-size:14.5px;font-weight:600;color:var(--txt);margin-bottom:2px}
+.pinfo p{font-size:12px;color:var(--txt3)}
+.parrow{color:var(--txt3);transition:transform .2s;margin-left:auto;flex-shrink:0}
+.pbody{display:none;border-top:1px solid var(--gris2);padding:18px 20px 22px}
+.proto.open .pbody{display:block}
+.proto.open .parrow{transform:rotate(180deg)}
+.steps{list-style:none;counter-reset:sc}
+.steps li{counter-increment:sc;display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--gris2);font-size:13.5px;color:var(--txt);line-height:1.6}
+.steps li:last-child{border-bottom:none}
+.steps li::before{content:counter(sc);min-width:26px;height:26px;border-radius:50%;background:var(--azul);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;margin-top:1px}
+.pcat{display:inline-flex;font-size:10.5px;font-weight:600;padding:2px 8px;border-radius:20px;margin-bottom:10px}
+.cs{background:#ffe8e8;color:#7a1515;border:1px solid #ffaaaa}
+.ch{background:#e8f5ff;color:#0a4080;border:1px solid #90c0ff}
+.ci{background:var(--verde2);color:var(--verde);border:1px solid var(--verde3)}
+.cg2{background:var(--gris);color:var(--azul);border:1px solid var(--gris2)}
+.pnote{font-size:13px;color:var(--txt2);margin-bottom:10px;background:var(--gris);padding:10px 12px;border-radius:8px;border-left:3px solid var(--azul3)}
+.dnote{background:var(--dorado3);border:1px solid #e8cc7e;border-radius:8px;padding:13px 17px;font-size:13px;color:#5c4500;margin-bottom:24px;display:flex;gap:9px}
+.dnote svg{width:18px;height:18px;flex-shrink:0;color:var(--dorado);margin-top:1px}
+.dstit{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--azul3);margin:0 0 12px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px;margin-bottom:28px}
+.dcard{background:#fff;border:1px solid var(--gris2);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:10px;transition:box-shadow .15s,border-color .15s}
+.dcard:hover{box-shadow:0 4px 16px rgba(20,51,95,.1);border-color:#bdd0e8}
+.dico{width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center}
+.dico svg{width:22px;height:22px}
+.ir{background:#fff3f0}.ir svg{color:#b83c2a}
+.ib{background:var(--gris)}.ib svg{color:var(--azul3)}
+.ig{background:var(--verde2)}.ig svg{color:var(--verde)}
+.dcard h3{font-size:14px;font-weight:600;color:var(--txt);flex:1;line-height:1.4}
+.dcard small{font-size:12px;color:var(--txt3);line-height:1.5}
+.ddl{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;background:var(--gris);color:var(--azul);font-size:13px;font-weight:500;border-radius:7px;text-decoration:none;border:1px solid var(--gris2);width:fit-content;transition:background .12s}
+.ddl:hover{background:var(--gris2)}.ddl svg{width:14px;height:14px}
+.dhero{background:var(--azul);border-radius:var(--rl);padding:40px;color:#fff;margin-bottom:28px;position:relative;overflow:hidden}
+.dhero::before{content:"";position:absolute;right:-30px;top:-30px;width:180px;height:180px;border-radius:50%;background:rgba(201,168,76,.1)}
+.dhero h2{font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:600;margin-bottom:10px}
+.dhero p{font-size:14px;color:rgba(255,255,255,.72);max-width:540px;line-height:1.7}
+.dgar{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:22px 0}
+.dg{background:rgba(255,255,255,.09);border-radius:8px;padding:14px 16px}
+.dg svg{width:20px;height:20px;color:var(--dorado);margin-bottom:7px}
+.dg h4{font-size:13.5px;font-weight:600;color:#fff;margin-bottom:4px}
+.dg p{font-size:12px;color:rgba(255,255,255,.62);line-height:1.55}
+.dbtn{display:inline-flex;align-items:center;gap:8px;margin-top:10px;background:var(--dorado);color:var(--azul);font-weight:700;font-size:15px;padding:13px 28px;border-radius:9px;text-decoration:none;border:none;cursor:pointer;transition:opacity .15s;font-family:"Plus Jakarta Sans",sans-serif}
+.dbtn:hover{opacity:.88}.dbtn svg{width:18px;height:18px}
+.dinfo{background:#fff;border:1px solid var(--gris2);border-radius:var(--r);padding:20px 24px;margin-bottom:12px}
+.dinfo h3{font-size:14px;font-weight:600;color:var(--azul);margin-bottom:10px}
+.dinfo ul{padding-left:18px}
+.dinfo li{font-size:14px;color:var(--txt);line-height:1.75;margin-bottom:3px}
+.dcont{background:var(--dorado3);border:1px solid #e8cc7e;border-radius:8px;padding:14px 18px;font-size:14px;color:#5c4500;margin-top:12px}
+.pblock{background:#fff;border:1px solid var(--gris2);border-radius:var(--r);padding:20px 24px;margin-bottom:14px}
+.pblock h3{font-size:15px;font-weight:600;color:var(--azul);margin-bottom:10px}
+.pblock p,.pblock li{font-size:14px;color:var(--txt);line-height:1.72}
+.pblock ul{padding-left:18px}.pblock li{margin-bottom:4px}
+.zgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:10px}
+.zona{background:var(--gris);border-radius:8px;padding:12px 14px}
+.zona h4{font-size:13px;font-weight:600;color:var(--azul);margin-bottom:4px}
+.zona p{font-size:12.5px;color:var(--txt2)}
+@media(max-width:768px){:root{--sidebar:0px}.sidebar{width:265px;transform:translateX(-265px);transition:transform .25s}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.sec{padding:22px 18px 48px}.hero{padding:26px 20px}.dhero{padding:26px 20px}.ham{display:flex}}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <button class="ham" id="ham"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+  <img class="logo" src="img/logo.png" alt="Escudo San Agustin" onerror="this.style.display=&apos;none&apos;;document.querySelector(&apos;.logo-fb&apos;).style.display=&apos;flex&apos;">
+  <div class="logo-fb">SA</div>
+  <div class="hdr-txt"><h1>Plataforma de Convivencia Escolar</h1><p>Centro Educacional San Agustin de Quellon, Chiloe</p></div>
+  <a href="REEMPLAZAR_URL_FORMULARIO" target="_blank" class="btn-den" id="btn-den"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Denuncia anonima</a>
+</header>
+<div class="ovl" id="ovl"></div>
+<nav class="sidebar" id="sidebar">
+  <p class="nlabel">Inicio</p>
+  <a class="na active" data-s="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Inicio</a>
+  <a class="na" data-s="quienes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Quienes somos</a>
+  <hr class="nsep"><p class="nlabel">Normas</p>
+  <a class="na" data-s="faltas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>Faltas y sanciones</a>
+  <a class="na" data-s="derechos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>Derechos y deberes</a>
+  <a class="na" data-s="prohibiciones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>Prohibiciones</a>
+  <hr class="nsep"><p class="nlabel">Protocolos</p>
+  <a class="na" data-s="protocolos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Protocolos de actuacion</a>
+  <a class="na" data-s="pise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>PISE Emergencias</a>
+  <hr class="nsep"><p class="nlabel">Recursos</p>
+  <a class="na" data-s="documentos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>Documentos y planes</a>
+  <a class="na" data-s="denuncia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Canal de denuncia</a>
+  <div class="sb-foot"><p>Normativa vigente</p>
+    <span class="lp">Ley 21.809</span><span class="lp">Ley 20.536</span><span class="lp">Ley 21.643</span><span class="lp">Circular 781</span><span class="lp">Circular 782</span><span class="lp">Ley 21.801</span>
+  </div>
+</nav>
+<main class="main">
+
+<section class="sec active" id="inicio">
+  <div class="hero">
+    <div class="hbadge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Plataforma de Convivencia Escolar 2026</div>
+    <h2>Comunidad educativa informada,<br>convivencia fortalecida</h2>
+    <p>Accede a toda la normativa, protocolos, derechos y documentos del Centro Educacional San Agustin de Quellon, Chiloe.</p>
+  </div>
+  <img src="img/colegio_san_agustin.jpg" alt="Colegio San Agustin Quellon" class="foto-col">
+  <div class="qgrid">
+    <div class="qcard" onclick="nav(&apos;faltas&apos;)"><div class="qico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div><h3>Buscador de faltas</h3><p>Consulta tipo de falta y medidas segun el RICE 2026.</p></div>
+    <div class="qcard" onclick="nav(&apos;protocolos&apos;)"><div class="qico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><h3>Protocolos</h3><p>Pasos ante maltrato, ciberbullying, abuso, conducta suicida y mas.</p></div>
+    <div class="qcard" onclick="nav(&apos;documentos&apos;)"><div class="qico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div><h3>Documentos</h3><p>RICE, planes institucionales y reglamentos en PDF.</p></div>
+    <div class="qcard" onclick="nav(&apos;denuncia&apos;)"><div class="qico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><h3>Canal de denuncia</h3><p>Reporta situaciones de maltrato o acoso confidencialmente.</p></div>
+  </div>
+  <p style="font-size:13px;color:var(--txt2);margin-bottom:10px">Marco normativo vigente:</p>
+  <div class="lrow"><span class="ltag">Ley 21.809</span><span class="ltag">Ley 20.536</span><span class="ltag">Ley 21.643 Karin</span><span class="ltag">Circular 781/782</span><span class="ltag">Ley 21.801</span><span class="ltag">PNCE 2024-2030</span></div>
+</section>
+
+<section class="sec" id="quienes">
+  <div class="shdr"><div class="stag">La institucion</div><h2 class="stitle">Quienes somos</h2><p class="sdesc">Centro Educacional San Agustin - RBD 22330-1 - Alberto Vans 707, Quellon, Chiloe. Fundacion Educacional Serra.</p></div>
+  <div class="mvcards">
+    <div class="mvc"><h3>Presentacion</h3><p>El Centro Educacional San Agustin toma su nombre de uno de los hombres simbolos de la humanidad, personaje que enseno a vivir y desarrollarse en la busqueda permanente de la verdad, como fuente inspiradora del amor entre los seres humanos y Dios. La doctrina Agustiniana parte de la base de que toda la existencia tiene una naturaleza Divina; en consecuencia, todo lo que procede de Dios es bueno.</p></div>
+    <div class="mvc"><h3>Vision</h3><p>Queremos ser una comunidad educativa con identidad que forme y oriente en base a los valores y principios del humanismo cristiano, atenta y abierta a los cambios, en constante crecimiento y desarrollo, sin dejar de lado la defensa de los valores, las tradiciones y el medio ambiente. Constructores de una sociedad ecologica, donde cada uno es valioso e importante, haciendo efectivo el concepto de civilizacion del amor, preocupada por el mas necesitado y que contribuye a elevar la condicion humana, teniendo siempre presente que somos hijos de Dios.</p></div>
+    <div class="mvc"><h3>Mision</h3><p>Ofrecer a los ninos, ninas y jovenes de Chiloe la posibilidad de desarrollar plenamente todas sus potencialidades con enfasis en lo academico, respetando sus tiempos y estilos de aprendizaje, asi como tambien las necesidades educativas individuales de cada estudiante, dotandolos de un caracter moral cifrado en la practica de la libertad, el sentido de Trascendencia, amor a la verdad y a la justicia, conciencia de la dignidad humana, respeto por el otro y por todas las formas de vida, cultura y tradiciones.</p></div>
+    <div class="mvc"><h3>Proposito del equipo de convivencia</h3><p>La convivencia educativa constituye un factor fundamental en la formacion integral de los y las estudiantes. El Centro Educacional San Agustin reconoce la convivencia escolar como un proceso permanente de construccion colectiva, gestionado de manera intencionada, participativa y formativa, conforme a la Ley N 21.809 y al Plan Nacional de Convivencia Escolar 2024-2030.</p></div>
+  </div>
+  <h3 style="font-size:16px;font-weight:600;color:var(--azul);margin:0 0 14px">Equipo directivo y de convivencia</h3>
+  <div class="tgrid">
+    <div class="tc"><div class="av d">PB</div><h4>Pamela Barrios Ormenio</h4><p>Directora</p><span class="rp">Directiva</span></div>
+    <div class="tc"><div class="av">PC</div><h4>Pedro Cornejo Gonzalez</h4><p>Encargado de Convivencia y Orientador</p><span class="rp">Convivencia</span></div>
+    <div class="tc"><div class="av">FL</div><h4>Felipe Lattuz Rivas</h4><p>Jefe de UTP</p><span class="rp">Tecnico-Pedagogico</span></div>
+    <div class="tc"><div class="av">DT</div><h4>Dania Tobar</h4><p>Inspectora General</p><span class="rp">Inspectoria</span></div>
+    <div class="tc"><div class="av v">VK</div><h4>Valentina Kopp Munoz</h4><p>Psicopedagoga</p><span class="rp">Convivencia</span></div>
+    <div class="tc"><div class="av v">RM</div><h4>Rita Munoz Gajardo</h4><p>Psicologa</p><span class="rp">Convivencia</span></div>
+  </div>
+</section>
+
+<section class="sec" id="faltas">
+  <div class="shdr"><div class="stag">Arts. 37-46 RICE 2026</div><h2 class="stitle">Faltas y sanciones</h2><p class="sdesc">Busca una conducta o filtra por tipo. Haz clic para ver procedimiento y sanciones.</p></div>
+  <input class="sinp" id="sbuscar" type="text" placeholder="Buscar conducta (ej: pelea, celular, acoso, uniforme...)" oninput="buscar()">
+  <div class="chips">
+    <span class="chip sel" onclick="filtrar(&apos;all&apos;,this)">Todas</span>
+    <span class="chip cl" onclick="filtrar(&apos;leve&apos;,this)">Faltas leves</span>
+    <span class="chip cg" onclick="filtrar(&apos;grave&apos;,this)">Faltas graves</span>
+    <span class="chip cmg" onclick="filtrar(&apos;muygrave&apos;,this)">Faltas muy graves</span>
+  </div>
+  <div id="lista">
+    <div class="falta" data-t="leve" data-k="interrupcion desorden clases aula"><div class="fhdr" onclick="togF(this.parentElement)"><span class="fb bl">Leve</span><span class="ftxt">Interrumpir clases o generar desorden en el aula</span><svg class="fchv" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="fbody"><div class="srow"><div class="scol"><h5>Procedimiento</h5><p>Dialogo pedagogico. Ficha de reflexion. Comunicacion al apoderado si es reiterativo.</p></div><div class="scol"><h5>Sancion</h5><p>Amonestacion verbal. Reflexion en puesto. Registro en hoja de vida si se repite.</p></div></div></div></div>
+
+    <div class="falta" data-t="leve" data-k="negarse trabajar clases materiales libros"><div class="fhdr" onclick="togF(this.parentElement)"><span class="fb bl">Leve</span><span class="ftxt">Negarse a trabajar en clases o no traer materiales pedagogicos</span><svg class="fchv" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="fbody"><div class="srow"><div class="scol"><h5>Procedimiento</h5><p>Proceso indagatorio. Dialogo pedagogico. Ficha de reflexion. Citacion al apoderado.</p></div><div class="scol"><h5>Sancion</h5><p>Amonestacion verbal. Registro en hoja de vida. Entrevista apoderado si es reiterativo.</p></div></div></div></div>
+
+    <div class="falta" data-t="leve" data-k="apodos sobrenombres ofensivos molestar companieros"><div class="fhdr" onclick="togF(this.parentElement)"><span class="fb bl">Leve</span><span class="ftxt">Llamar a companeros por apodos ofensivos (primera vez)</span><svg class="fchv" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="fbody"><div class="srow"><div class="scol"><h5>Procedimiento</h5><p>Dialogo pedagogico. Ficha de reflexion. Comunicacion al apoderado si se repite.</p></div><div class="scol"><h5>Sancion</h5><p>Reflexion en puesto. Registro en hoja de vida.</p></div></div></div></div>
+
+    <div class="falta" data-t="leve" data-k="palabras soeces groserías lenguaje grosero vocabulario vulgar"><div class="fhdr" onclick="togF(this.parentElement)"><span class="fb bl">Leve</span><span class="ftxt">Uso de palabras soeces, expresiones vulgares o lenguaje grosero</span><svg class="fchv" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="fbody"><div class="srow"><div class="scol"><h5>Procedimiento</h5><p>Proceso indagatorio. Dialogo pedagogico y correctivo. Ficha de reflexion.</p></div><div class="scol"><h5>Sancion</h5><p>Amonestacion verbal. Registro en hoja de vida. Carta de compromiso si hay reiteracion.</p></div></div></div></div>
+
+    <div class="falta" data-t="leve" data-k="atrasos tarde puntualidad horario jornada recreo"><div class="fhdr" onclick="togF(this.parentElement)"><span class="fb bl">Leve</span><span class="ftxt">Atrasos reiterados a la jornada escolar o despues de recreos</span><svg class="fchv" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="fbody"><div class="srow"><div class="scol"><h5>Procedimiento</h5><p>Justificar en inspectoria. Citar al apoderado ante 3 atrasos semanales o al tercero registrado en LIRMI.</p></div><div class="scol"><h5>Sancion</h5><p>Derivar a inspectoria. Entrevista con apoderado. Firma de compromiso.</p></div></div></div></div>
+
+    <div class="falta" data-t="leve" data-k="celular telefono movil dispositivo tecnologico tablet notebook"><div class="fhdr" onclick="togF(this.parentElement)"><span class="fb bl">Leve</span><span class="ftxt">Portar o usar celular u otros dispositivos sin autorizacion (Ley 21.801)</span><svg class="fchv" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="fbody"><div class="srow"><div class="scol"><h5>Procedimiento</h5><p>Proceso indagatorio. Requisar el aparato en inspectoria. Notificacion al apoderado si se repite.</p></div><div class="scol"><h5>Sancion</h5><p>Retencion del aparato hasta devolucion al apoderado personalmente el mismo dia.</p></div></div></div></div>
+
+    <div class="falta" data-t="leve" data-k="uniforme presentacion personal ropa incompleto sucio mal estado"><div class="fhdr" onclick="togF(this.parentElement)"><span class="fb bl">Leve</span><span class="ftxt">Presentarse con uniforme sucio, incompleto o con prendas no autorizadas</span><svg class="fchv" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="fbody"><div class="srow"><div class="scol"><h5>Procedimiento</h5><p>Proceso indagatorio. Dialogo pedagogico. Ficha de reflexion.</p></div><div class="scol"><h5>Sancion</h5><p>Amonestacion verbal. Entrevista con apoderado. Carta de compromiso.</p></div></div></div></div>
+
+    <div class="falta" data-t="leve" data-k="comer alimentos chicle golosinas sala clases beber jugo"><div class="fhdr" onclick="togF(this.parentElement)"><span class="fb bl">Leve</span><span class="ftxt">Comer, tomar jugos o masticar chicle en la sala de clases sin autorizacion</span><svg class="fchv" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="fbody"><div class="srow"><div class="scol"><h5>Procedimiento</h5><p>Reflexion con el estudiante. Notificacion al apoderado si es reiterativo.</p></div><div class="scol"><h5>Sancion</h5><p>Dialogo reflexivo. Registro en ficha personal.</p></div></div></div></div>
+
+    <div class="falta" data-t="leve" data-k="internet paginas inapropiadas no autorizadas uso personal"><div class="fhdr" onclick="togF(this.parentElement)"><span class="fb bl">Leve</span><span class="ftxt">Usar internet para acceder a paginas no autorizadas durante la jornada</span><svg class="fchv" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="fbody"><div class="srow"><div class="scol"><h5>Procedimiento</h5><p>Proceso indagatorio. Ficha de reflexion. Notificacion al apoderado.</p></div><div class="scol"><h5>Sancion</h5><p>Registro en hoja de vida. Entrevista con apoderado.</p></div></div></div></div>
+
+    <div class="falta" data-t="grave" data-k="actitud desafiante adultos desobedecer instrucciones profesores"><div class="fhdr" onclick="togF(this.parentElement)"><span class="fb bg">Grave</span><span class="ftxt">Actitudes desafiantes hacia adultos del colegio (desobedecer instrucciones reiteradamente)</span><svg class="fchv" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="fbody"><div class="srow"><div class="scol"><h5>Procedimiento</h5><p>Proceso indagatorio. Dialogo formativo. Ficha de reflexion. Citacion al apoderado. Derivacion psicosocial.</p></div><div class="scol"><h5>Sancion</h5><p>Registro en hoja de vida. Suspension 1-3 dias (hasta 5 si es reiterativo).</p></div></div></div></div>
+
+    <div class="falta" data-t="grave" data-k="discriminar discriminacion etnia nacionalidad religion genero discapacidad"><div class="fhdr" onclick="togF(this.parentElement)"><span class="fb bg">Grave</span><span class="ftxt">Discriminar a un integrante de la comunidad por condicion social, religion, genero, etnia u otra</span><svg class="fchv" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="fbody"><div class="srow"><div class="scol"><h5>Procedimiento</h5><p>Proceso indagatorio. Citacion al apoderado. Derivacion psicosocial. Denuncia a PDI/Tribunales si constituye delito.</p></div><div class="scol"><h5>Sancion</h5><p>Suspension 1-3 dias. Posible condicionalidad o no renovacion de matricula.</p></div></div></div></div>
+
+    <div class="falta" data-t="grave" data-k="dano material muebles paredes equipos infraestructura destruir rayar"><div class="fhdr" onclick="togF(this.parentElement)"><span class="fb bg">Grave</span><span class="ftxt">Provocar dano intencional en material, muebles, paredes o equipos del establecimiento</span><svg class="fchv" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="fbody"><div class="srow"><div class="scol"><h5>Procedimiento</h5><p>Proceso indagatorio. Ficha de reflexion. Citacion al apoderado. Reposicion del bien danado.</p></div><div class="scol"><h5>Sancion</h5><p>Reparacion o pago del dano. Suspension 1-3 dias.</p></div></div></div></div>
+
+    <div class="falta" data-t="grave" data-k="acosar amenazar insultar injuriar calumniar hostigar desprestigiar"><div class="fhdr" onclick="togF(this.parentElement)"><span class="fb bg">Grave</span><span class="ftxt">Amenazar, injuriar, calumniar o desprestigiar a otro miembro de la comunidad educativa</span><svg class="fchv" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="fbody"><div class="srow"><div class="scol"><h5>Procedimiento</h5><p>Proceso indagatorio. Registro en hoja de vida. Citacion al apoderado. Derivacion psicosocial.</p></div><div class="scol"><h5>Sancion</h5><p>Suspension 1-3 dias (hasta 5 si hay reiteracion). Mediacion si procede.</p></div></div></div></div>
+
+    <div class="falta" data-t="grave" data-k="ciberbullying redes sociales paginas web inapropiadas contra colegio comunidad"><div class="fhdr" onclick="togF(this.parentElement)"><span class="fb bg">Grave</span><span class="ftxt">Publicar en redes sociales contenido inapropiado contra el colegio o su comunidad</span><svg class="fchv" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="fbody"><div class="srow"><div class="scol"><h5>Procedimiento</h5><p>Proceso indagatorio. Ficha de reflexion. Citacion al apoderado. Denuncia a PDI si constituye delito.</p></div><div class="scol"><h5>Sancion</h5><p>Eliminacion de la publicacion, disculpas escritas. Suspension 1-3 dias.</p></div></div></div></div>
+
+    <div class="falta" data-t="grave" data-k="copiar prueba evaluacion senias plagio deshonestidad IA"><div class="fhdr" onclick="togF(this.parentElement)"><span class="fb bg">Grave</span><span class="ftxt">Ser sorprendido copiando en una evaluacion (senias, plagio, uso no autorizado de IA)</span><svg class="fchv" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="fbody"><div class="srow"><div class="scol"><h5>Procedimiento</h5><p>Proceso indagatorio. Derivacion a Convivencia Escolar. Citacion al apoderado.</p></div><div class="scol"><h5>Sancion</h5><p>Nueva evaluacion con exigencia 65% (basica) o 80% (media). Registro en hoja de vida.</p></div></div></div></div>
+
+    <div class="falta" data-t="muygrave" data-k="actos connotacion sexual dentro establecimiento abuso sexual"><div class="fhdr" onclick="togF(this.parentElement)"><span class="fb bmg">Muy grave</span><span class="ftxt">Realizar actos de connotacion sexual dentro del establecimiento</span><svg class="fchv" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="fbody"><div class="srow"><div class="scol"><h5>Procedimiento</h5><p>Derivacion a PDI, Carabineros o tribunales segun magnitud. Citacion urgente al apoderado.</p></div><div class="scol"><h5>Sancion</h5><p>Suspension 1-3 dias. Condicionalidad. No renovacion de matricula o expulsion.</p></div></div></div></div>
+
+    <div class="falta" data-t="muygrave" data-k="hurtar robar robo apropiarse pertenencias establecimiento"><div class="fhdr" onclick="togF(this.parentElement)"><span class="fb bmg">Muy grave</span><span class="ftxt">Hurtar, robar o apropiarse de pertenencias de otras personas o del establecimiento</span><svg class="fchv" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="fbody"><div class="srow"><div class="scol"><h5>Procedimiento</h5><p>Proceso indagatorio. Citacion al apoderado. Derivacion a policia o tribunales.</p></div><div class="scol"><h5>Sancion</h5><p>Reposicion del bien. Suspension 3-5 dias. Condicionalidad. No renovacion de matricula.</p></div></div></div></div>
+
+    <div class="falta" data-t="muygrave" data-k="agredir fisicamente golpear violencia fisica pelea miembro comunidad"><div class="fhdr" onclick="togF(this.parentElement)"><span class="fb bmg">Muy grave</span><span class="ftxt">Agredir fisicamente o ejercer violencia contra cualquier miembro de la comunidad educativa</span><svg class="fchv" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="fbody"><div class="srow"><div class="scol"><h5>Procedimiento</h5><p>Proceso indagatorio. Citacion al apoderado. Denuncia a policia o tribunales segun lesiones.</p></div><div class="scol"><h5>Sancion</h5><p>Suspension 3-5 dias. En casos graves: condicionalidad, no renovacion de matricula o expulsion.</p></div></div></div></div>
+
+    <div class="falta" data-t="muygrave" data-k="armas cortopunzante navaja cuchillo objetos peligrosos explosivos porte"><div class="fhdr" onclick="togF(this.parentElement)"><span class="fb bmg">Muy grave</span><span class="ftxt">Portar armas, objetos cortopunzantes, incendiarios o explosivos dentro del establecimiento</span><svg class="fchv" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="fbody"><div class="srow"><div class="scol"><h5>Procedimiento</h5><p>Retencion inmediata del objeto. Derivacion a Carabineros/PDI. Citacion urgente al apoderado.</p></div><div class="scol"><h5>Sancion</h5><p>Suspension hasta 5 dias. Condicionalidad. No renovacion de matricula.</p></div></div></div></div>
+
+    <div class="falta" data-t="muygrave" data-k="ciberbullying sexting grooming pornografia redes sociales difundir imagenes"><div class="fhdr" onclick="togF(this.parentElement)"><span class="fb bmg">Muy grave</span><span class="ftxt">Participar en ciberbullying, sexting, grooming o difundir material pornografico</span><svg class="fchv" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="fbody"><div class="srow"><div class="scol"><h5>Procedimiento</h5><p>Derivar a Convivencia Escolar. Informar a autoridades. Citacion al apoderado.</p></div><div class="scol"><h5>Sancion</h5><p>Suspension 3-5 dias. Condicionalidad. No renovacion de matricula. Expulsion en casos extremos.</p></div></div></div></div>
+
+    <div class="falta" data-t="muygrave" data-k="drogas alcohol sustancias ilicitas consumir portar vender traficar"><div class="fhdr" onclick="togF(this.parentElement)"><span class="fb bmg">Muy grave</span><span class="ftxt">Consumir, portar, vender o traficar drogas o alcohol en el establecimiento</span><svg class="fchv" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="fbody"><div class="srow"><div class="scol"><h5>Procedimiento</h5><p>Suspension inmediata. Denuncia a Carabineros (Art.175 CPP) si hay trafico. Citacion urgente al apoderado.</p></div><div class="scol"><h5>Sancion</h5><p>Suspension 3-5 dias. Condicionalidad. No renovacion de matricula si es reiterativo.</p></div></div></div></div>
+
+    <div class="falta" data-t="muygrave" data-k="vaping vapear cigarrillo electronico tabaco nicotina fumar"><div class="fhdr" onclick="togF(this.parentElement)"><span class="fb bmg">Muy grave</span><span class="ftxt">Fumar, vapear o usar cigarrillo electronico en dependencias del establecimiento</span><svg class="fchv" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="fbody"><div class="srow"><div class="scol"><h5>Procedimiento</h5><p>Proceso indagatorio. Citacion al apoderado. Derivacion psicosocial.</p></div><div class="scol"><h5>Sancion</h5><p>Suspension 3-5 dias. Condicionalidad si es reiterativo.</p></div></div></div></div>
+
+    <div class="falta" data-t="muygrave" data-k="falsificar firma apoderado adulto documentos comunicaciones"><div class="fhdr" onclick="togF(this.parentElement)"><span class="fb bmg">Muy grave</span><span class="ftxt">Falsificar firmas o documentos del establecimiento o de apoderados</span><svg class="fchv" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="fbody"><div class="srow"><div class="scol"><h5>Procedimiento</h5><p>Proceso indagatorio. Ficha de reflexion. Citacion al apoderado. Seguimiento.</p></div><div class="scol"><h5>Sancion</h5><p>Suspension 1-3 dias (hasta 5 si reiterativo). Registro en hoja de vida.</p></div></div></div></div>
+
+    <div class="falta" data-t="muygrave" data-k="abandonar establecimiento fugarse fuga clases sin conocimiento apoderado"><div class="fhdr" onclick="togF(this.parentElement)"><span class="fb bmg">Muy grave</span><span class="ftxt">Abandonar el establecimiento sin autorizacion o encubrir la fuga de otro estudiante</span><svg class="fchv" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="fbody"><div class="srow"><div class="scol"><h5>Procedimiento</h5><p>Proceso indagatorio. Citacion urgente al apoderado. Derivacion a Convivencia.</p></div><div class="scol"><h5>Sancion</h5><p>Suspension 1-3 dias segun gravedad. Compromiso firmado con apoderado.</p></div></div></div></div>
+  </div>
+  <div id="nores"><p>No se encontraron resultados.<br><small>Intenta con otro termino o revisa el RICE completo en la seccion Documentos.</small></p></div>
+</section>
+
+<section class="sec" id="derechos">
+  <div class="shdr"><div class="stag">Titulo II - RICE 2026</div><h2 class="stitle">Derechos y deberes</h2><p class="sdesc">Derechos y deberes para cada actor de la comunidad educativa del Centro Educacional San Agustin.</p></div>
+  <div class="tnav">
+    <button class="tbtn active" onclick="tab(&apos;est&apos;,this)">Estudiantes</button>
+    <button class="tbtn" onclick="tab(&apos;apo&apos;,this)">Padres y apoderados</button>
+    <button class="tbtn" onclick="tab(&apos;doc&apos;,this)">Docentes y funcionarios</button>
+  </div>
+  <div class="tpane active" id="tp-est">
+    <h4 style="font-size:14px;font-weight:600;color:var(--verde);margin-bottom:12px">Derechos de los estudiantes (Art. 2)</h4>
+    <ul class="rlist">
+      <li class="ri"><div class="rdot dd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>No ser discriminado en el proceso de admision ni durante su trayectoria educativa.</li>
+      <li class="ri"><div class="rdot dd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>Que se respete su integridad fisica, psicologica y moral.</li>
+      <li class="ri"><div class="rdot dd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>Recibir atencion y educacion oportuna e inclusiva, en un ambiente de aceptacion y respeto mutuo.</li>
+      <li class="ri"><div class="rdot dd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>Ser evaluado y promovido de acuerdo a un sistema objetivo y transparente.</li>
+      <li class="ri"><div class="rdot dd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>Que se respeten sus tradiciones, costumbres, libertad personal y de conciencia.</li>
+      <li class="ri"><div class="rdot dd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>Expresar su opinion y asociarse libremente.</li>
+      <li class="ri"><div class="rdot dd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>Participar en la vida cultural, deportiva y recreativa del establecimiento.</li>
+      <li class="ri"><div class="rdot dd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>Ser escuchados en sus inquietudes personales, afectivas e intelectuales y durante el procedimiento de aplicacion de medidas disciplinarias.</li>
+      <li class="ri"><div class="rdot dd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>Conocer el calendario de evaluaciones con anticipacion y ser informado de sus calificaciones oportunamente.</li>
+      <li class="ri"><div class="rdot dd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>Expresar su identidad de genero a traves del uso de accesorios, respetando las normas de uniforme.</li>
+      <li class="ri"><div class="rdot dd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>Los estudiantes trans tienen derecho al uso de su nombre social y acceso a espacios acordes a su identidad de genero (Ordinario N.768 Superintendencia de Educacion).</li>
+    </ul>
+    <h4 style="font-size:14px;font-weight:600;color:#c46e1a;margin:20px 0 12px">Deberes de los estudiantes</h4>
+    <ul class="rlist">
+      <li class="ri"><div class="rdot ddb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>Asistir puntual y regularmente a clases, portando materiales y uniforme reglamentario.</li>
+      <li class="ri"><div class="rdot ddb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>Tratar con respeto a todos los integrantes de la comunidad educativa.</li>
+      <li class="ri"><div class="rdot ddb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>Cuidar la infraestructura y materiales del establecimiento, respondiendo por los danos causados.</li>
+      <li class="ri"><div class="rdot ddb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>Participar activa y responsablemente en el proceso de aprendizaje, cumpliendo tareas y evaluaciones.</li>
+      <li class="ri"><div class="rdot ddb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>Conocer y respetar el Reglamento Interno de Convivencia Escolar.</li>
+    </ul>
+  </div>
+  <div class="tpane" id="tp-apo">
+    <h4 style="font-size:14px;font-weight:600;color:var(--verde);margin-bottom:12px">Derechos de los padres y apoderados (Art. 5)</h4>
+    <ul class="rlist">
+      <li class="ri"><div class="rdot dd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>Representar a su pupilo ante las instancias administrativas del Centro Educacional San Agustin.</li>
+      <li class="ri"><div class="rdot dd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>Conocer el RICE, el Reglamento de Evaluacion y todos los protocolos de actuacion del establecimiento.</li>
+      <li class="ri"><div class="rdot dd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>Ser escuchados por los docentes, la Direccion o la instancia que corresponda dentro del horario establecido.</li>
+      <li class="ri"><div class="rdot dd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>Plantear sugerencias u opiniones que contribuyan al mejoramiento del establecimiento.</li>
+      <li class="ri"><div class="rdot dd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>Asociarse libremente a traves del Centro General de Padres.</li>
+      <li class="ri"><div class="rdot dd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>Que la identidad, imagen, nombre y datos personales de sus hijos sean protegidos por la comunidad educativa.</li>
+    </ul>
+    <h4 style="font-size:14px;font-weight:600;color:#c46e1a;margin:20px 0 12px">Deberes de los padres y apoderados (Art. 6)</h4>
+    <ul class="rlist">
+      <li class="ri"><div class="rdot ddb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>Velar por la asistencia regular y puntual de su pupilo al establecimiento.</li>
+      <li class="ri"><div class="rdot ddb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>Asistir a reuniones ordinarias y extraordinarias. Si no asistio, solicitar entrevista con el profesor jefe.</li>
+      <li class="ri"><div class="rdot ddb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>Tratar respetuosamente a todos los integrantes de la comunidad educativa.</li>
+      <li class="ri"><div class="rdot ddb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>Controlar el uso de internet, juegos en linea y tiempo en pantallas de su pupilo en el hogar.</li>
+      <li class="ri"><div class="rdot ddb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>Evitar comentarios injustos contra el establecimiento y su personal en redes sociales.</li>
+      <li class="ri"><div class="rdot ddb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>Conocer y apoyar el cumplimiento del RICE por parte de su pupilo.</li>
+    </ul>
+  </div>
+  <div class="tpane" id="tp-doc">
+    <h4 style="font-size:14px;font-weight:600;color:var(--verde);margin-bottom:12px">Derechos de los docentes y funcionarios</h4>
+    <ul class="rlist">
+      <li class="ri"><div class="rdot dd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>Desarrollar su labor en un ambiente de respeto y buen trato, libre de maltrato o acoso laboral (Ley Karin N. 21.643).</li>
+      <li class="ri"><div class="rdot dd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>Recibir apoyo institucional ante situaciones de violencia de parte de estudiantes o apoderados.</li>
+      <li class="ri"><div class="rdot dd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>Acceder a formacion continua segun el Plan Local de Formacion Docente.</li>
+    </ul>
+    <h4 style="font-size:14px;font-weight:600;color:#c46e1a;margin:20px 0 12px">Deberes de los docentes y funcionarios</h4>
+    <ul class="rlist">
+      <li class="ri"><div class="rdot ddb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>Conocer y aplicar el RICE, los protocolos de convivencia y la normativa vigente.</li>
+      <li class="ri"><div class="rdot ddb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>Reportar toda situacion de vulneracion de derechos, maltrato o abuso que involucre a estudiantes (Art. 175 CPP - obligacion legal, plazo 24 horas).</li>
+      <li class="ri"><div class="rdot ddb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>Tratar con dignidad y respeto a todos los miembros de la comunidad educativa.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="prohibiciones">
+  <div class="shdr"><div class="stag">Art. 33 - RICE 2026</div><h2 class="stitle">Prohibiciones</h2><p class="sdesc">Conductas expresamente prohibidas. Su incumplimiento se considera falta gravisima.</p></div>
+  <div class="pwarn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span>El incumplimiento de cualquier prohibicion del Art. 33 se considera <strong>falta gravisima</strong> y puede derivar en las sanciones mas severas del reglamento, incluyendo expulsion.</span></div>
+  <div class="prohb"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>Para los estudiantes (Art. 33)</h3><ul>
+    <li>Realizar publicaciones en redes sociales que atenten contra la dignidad de personas o de la institucion.</li>
+    <li>Usar el uniforme en situaciones denigratorias que atenten contra la dignidad de la persona o la institucion.</li>
+    <li>Abandonar el establecimiento sin autorizacion del apoderado, quien debe solicitarla personalmente.</li>
+    <li>Traer objetos de valor (joyas, dinero en exceso, camaras, tablets). El establecimiento no se responsabiliza por perdidas.</li>
+    <li>Ingresar, descargar o difundir material pornografico, contenido de violencia u otro que atente contra la comunidad.</li>
+    <li>Consumir drogas licitas o ilicitas dentro o fuera del establecimiento ni en actividades organizadas por este.</li>
+    <li>Ingresar drogas licitas o ilicitas, armas u objetos cortopunzantes al establecimiento.</li>
+    <li>Disenar paginas web o publicar en redes sociales con terminos ofensivos o difamatorios sobre el colegio o su comunidad.</li>
+    <li>Exhibir o divulgar informacion que estigmatice a un estudiante, afectando su imagen, honra o reputacion.</li>
+  </ul></div>
+  <div class="prohb"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>Para padres, apoderados y adultos</h3><ul>
+    <li>Ingresar al establecimiento en estado de ebriedad o bajo efectos de sustancias.</li>
+    <li>Agredir verbal o fisicamente a docentes, directivos, funcionarios u otros apoderados o estudiantes.</li>
+    <li>Interferir en procesos disciplinarios o de investigacion en curso.</li>
+    <li>Publicar o difundir informacion falsa o calumniosa sobre el establecimiento o sus integrantes en redes sociales.</li>
+    <li>Permanecer en dependencias del colegio durante horario regular de clases sin autorizacion expresa de la Direccion.</li>
+  </ul></div>
+</section>
+
+<section class="sec" id="protocolos">
+  <div class="shdr"><div class="stag">Protocolos institucionales 2026</div><h2 class="stitle">Protocolos de actuacion</h2><p class="sdesc">Haz clic en cada protocolo para desplegar los pasos de actuacion. Vigentes conforme a Ley 21.809, Circulares 781/782 y normativa complementaria.</p></div>
+
+  <div class="proto" onclick="togP(this)"><div class="phdr"><div class="pico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div class="pinfo"><h3>Maltrato y acoso escolar (bullying)</h3><p>Ley 21.809 - Ley 20.536 - Circular 781</p></div><svg class="parrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="pbody"><span class="pcat cs">Convivencia y buen trato</span><ol class="steps"><li><strong>Denuncia:</strong> Cualquier miembro de la comunidad informa al Encargado de Convivencia o Direccion. Se puede usar el Canal de Denuncia Confidencial.</li><li><strong>Proteccion inmediata:</strong> Medidas cautelares para proteger a la victima: separacion de espacios, notificacion al apoderado de la victima.</li><li><strong>Investigacion:</strong> El Encargado inicia investigacion formal dentro de 5 dias habiles. Se entrevista a involucrados y testigos resguardando confidencialidad. Se presume inocencia hasta demostrar lo contrario.</li><li><strong>Resolucion:</strong> La Direccion emite resolucion fundada con medidas disciplinarias, formativas y de seguimiento. Se informa a ambos apoderados.</li><li><strong>Seguimiento:</strong> Acompanamiento durante al menos 60 dias para verificar el cese de la conducta y el bienestar de la victima.</li></ol></div></div>
+
+  <div class="proto" onclick="togP(this)"><div class="phdr"><div class="pico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div><div class="pinfo"><h3>Convivencia digital y ciberbullying</h3><p>Circular 782 - Ley 21.809 - Ley 21.801</p></div><svg class="parrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="pbody"><span class="pcat cs">Violencia digital</span><ol class="steps"><li><strong>Denuncia:</strong> La victima, testigo o adulto reporta el incidente. Se conservan capturas de pantalla y toda evidencia digital.</li><li><strong>Proteccion:</strong> Se orienta a la victima sobre bloqueo del agresor, eliminacion del contenido y atencion emocional inmediata.</li><li><strong>Investigacion:</strong> Se recaba evidencia digital y se entrevista a involucrados. El proceso es reservado.</li><li><strong>Sanciones:</strong> Se aplican medidas del RICE segun gravedad. En casos de delitos informaticos (sexting, grooming), se denuncia a Carabineros o PDI.</li></ol></div></div>
+
+  <div class="proto" onclick="togP(this)"><div class="phdr"><div class="pico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div class="pinfo"><h3>Abuso sexual y/o acoso sexual a estudiantes</h3><p>Ley 21.430 - Art. 175 CPP - Ley 21.809</p></div><svg class="parrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="pbody"><span class="pcat cs">Vulneracion grave de derechos</span><ol class="steps"><li><strong>Denuncia obligatoria:</strong> Todo funcionario que tome conocimiento tiene obligacion legal de denunciar (Art. 175 CPP) dentro de 24 horas. No se requiere certeza, basta la sospecha fundada.</li><li><strong>Denuncia simultanea:</strong> Comunicar de inmediato a la Directora y simultaneamente al Ministerio Publico, Carabineros o PDI.</li><li><strong>Proteccion:</strong> Separar inmediatamente al presunto agresor del contacto con el nino/a. Notificar al apoderado no sospechoso. No enfrentar victima con agresor.</li><li><strong>Acompanamiento:</strong> Derivar a atencion psicologica especializada. No realizar entrevistas reiteradas al nino/a.</li><li><strong>Coordinacion:</strong> Articular con OPD, Tribunal de Familia u otras redes del territorio segun corresponda.</li></ol></div></div>
+
+  <div class="proto" onclick="togP(this)"><div class="phdr"><div class="pico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div><div class="pinfo"><h3>Prevencion y actuacion ante conducta suicida</h3><p>Circular 482 - Ley 20.370 - MINSAL 2019</p></div><svg class="parrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="pbody"><span class="pcat ch">Salud mental</span><p class="pnote"><strong>Seniales de alerta:</strong> Cambios bruscos de conducta, aislamiento, bajo rendimiento, autoagresiones, expresar deseos de morir, regalar pertenencias, cambios en sueno o alimentacion.</p><ol class="steps"><li><strong>Deteccion:</strong> El docente o funcionario que detecte seniales comunica de inmediato al Encargado de Convivencia o Psicologa. No dejar solo al estudiante.</li><li><strong>Evaluacion inicial:</strong> El profesional psicosocial realiza una evaluacion del riesgo en un espacio seguro, sin confrontacion.</li><li><strong>Notificacion a la familia:</strong> Comunicar a los padres o apoderados de manera presencial y empatica. Orientar sobre pasos a seguir.</li><li><strong>Derivacion:</strong> Derivar a atencion especializada (CESFAM, psiquiatra, hospital). Coordinar con redes de salud mental del territorio.</li><li><strong>Seguimiento:</strong> El equipo psicosocial realiza seguimiento sistematico, mantiene comunicacion con la familia y articula con la red de salud.</li></ol></div></div>
+
+  <div class="proto" onclick="togP(this)"><div class="phdr"><div class="pico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></div><div class="pinfo"><h3>Ley Karin - Acoso y violencia laboral entre funcionarios</h3><p>Ley 21.643 - vigente desde agosto 2024</p></div><svg class="parrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="pbody"><span class="pcat cg2">Funcionarios y docentes</span><ol class="steps"><li><strong>Denuncia:</strong> El trabajador afectado denuncia ante la Directora o al canal externo de la Inspeccion del Trabajo. Plazo: 6 meses desde el ultimo hecho.</li><li><strong>Medidas de resguardo:</strong> En 3 dias habiles se adoptan medidas cautelares: separacion de espacios, redistribucion de funciones.</li><li><strong>Investigacion:</strong> Se designa un investigador. Se notifica al denunciado. Se recaban antecedentes en 30 dias habiles.</li><li><strong>Resolucion:</strong> Informe con recomendaciones y medidas disciplinarias si corresponde. Se comunica a ambas partes.</li><li><strong>Seguimiento:</strong> Se evalua el clima laboral y el bienestar del denunciante.</li></ol></div></div>
+
+  <div class="proto" onclick="togP(this)"><div class="phdr"><div class="pico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div><div class="pinfo"><h3>Consumo, trafico y microtrafico de drogas y alcohol</h3><p>Ley 21.809 - Ley 20.000 - Art. 175 CPP</p></div><svg class="parrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="pbody"><span class="pcat cs">Seguridad escolar</span><ol class="steps"><li><strong>Deteccion:</strong> El funcionario que detecte consumo, porte o trafico comunica de inmediato a la Direccion e Inspectoria General.</li><li><strong>Denuncia:</strong> En caso de trafico, se denuncia de inmediato a Carabineros o PDI (Art. 175 CPP). En caso de consumo, se evalua derivacion a salud.</li><li><strong>Citacion al apoderado:</strong> Comunicacion urgente para informar y activar medidas de apoyo.</li><li><strong>Medidas disciplinarias:</strong> Suspension inmediata. Aplicacion de sanciones conforme al RICE. Derivacion psicosocial.</li><li><strong>Seguimiento:</strong> Plan de intervencion con la familia. Articulacion con CESFAM u otras redes de salud.</li></ol></div></div>
+
+  <div class="proto" onclick="togP(this)"><div class="phdr"><div class="pico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M6 20v-2a6 6 0 0 1 12 0v2"/></svg></div><div class="pinfo"><h3>Embarazo, maternidad y paternidad estudiantil</h3><p>Ley 20.370 - Decreto 67/2018</p></div><svg class="parrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="pbody"><span class="pcat ci">Inclusion y trayectoria</span><p class="pnote">El embarazo y la maternidad no constituyen impedimento para ingresar y permanecer en el establecimiento. Se prohibe expresamente cualquier medida de expulsion derivada de esta situacion.</p><ol class="steps"><li><strong>Medidas administrativas:</strong> Sistema de evaluacion alternativo con certificado medico. El 85% de asistencia puede ser flexible con inasistencias debidamente justificadas.</li><li><strong>Apoyos academicos:</strong> Tutorias docentes, calendario flexible, adecuaciones curriculares.</li><li><strong>Derechos especiales:</strong> Derecho a asistir al banio cuando lo requiera, usar buzo deportivo y periodo de lactancia de hasta una hora sin perjuicio academico.</li><li><strong>Seguimiento:</strong> El Encargado de Convivencia y equipo psicosocial realizan seguimiento periodico del bienestar de la estudiante.</li></ol></div></div>
+
+  <div class="proto" onclick="togP(this)"><div class="phdr"><div class="pico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><div class="pinfo"><h3>Ley Aula Segura - Expulsion y cancelacion de matricula</h3><p>Ley N. 21.128</p></div><svg class="parrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="pbody"><span class="pcat cs">Seguridad escolar</span><ol class="steps"><li><strong>Inicio:</strong> La Directora inicia el procedimiento sancionatorio. Puede suspender como medida cautelar, notificando por escrito con los fundamentos.</li><li><strong>Plazo:</strong> Maximo 10 dias habiles para resolver desde la notificacion, respetando el debido proceso y presuncion de inocencia.</li><li><strong>Resolucion:</strong> La Directora notifica en entrevista con el estudiante y apoderados. Se informa el derecho a apelar en 5 dias habiles.</li><li><strong>Apelacion:</strong> Por escrito a la Direccion, quien resuelve previa consulta al Consejo de Profesores dentro del segundo dia habil.</li><li><strong>Reubicacion:</strong> El SEREMI vela por la reubicacion del estudiante sancionado en establecimientos con apoyo psicosocial.</li></ol></div></div>
+
+  <div class="proto" onclick="togP(this)"><div class="phdr"><div class="pico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div><div class="pinfo"><h3>Amenaza de atentado, tiroteo o bomba</h3><p>Ley 21.809 - Art. 175/176 CPP</p></div><svg class="parrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="pbody"><span class="pcat cs">Emergencia grave</span><p class="pnote">Toda amenaza se atiende como si fuera cierta. Se actua con prontitud y coordinacion con autoridades externas.</p><ol class="steps"><li><strong>Deteccion y activacion:</strong> Quien recibe la amenaza comunica de inmediato a la Direccion sin difundirla. Se llama a Carabineros (133) o PDI (134). Se activa el PISE.</li><li><strong>Evacuacion o refugio:</strong> Evacuacion ante amenaza de bomba. Refugio en aulas con puertas bloqueadas ante tiroteo activo.</li><li><strong>Comunicacion:</strong> La Directora comunica a Fundacion Serra, SLEP Llanquihue y apoderados una vez controlada la situacion.</li><li><strong>Acompanamiento:</strong> El equipo psicosocial atiende a estudiantes y funcionarios afectados.</li><li><strong>Seguimiento:</strong> Revision del protocolo post-incidente, simulacros y reporte a la autoridad.</li></ol></div></div>
+
+  <div class="proto" onclick="togP(this)"><div class="phdr"><div class="pico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div><div class="pinfo"><h3>Uso de celulares y dispositivos tecnologicos</h3><p>Ley N. 21.801 - RICE Art. 33 y 39</p></div><svg class="parrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="pbody"><span class="pcat cg2">Convivencia digital</span><ol class="steps"><li><strong>Prevencion:</strong> El establecimiento promueve actividades recreativas y talleres de ciudadania digital como acciones formativas.</li><li><strong>Deteccion:</strong> El docente o inspector detecta el uso no autorizado durante la jornada.</li><li><strong>Requisacion:</strong> El aparato es retenido en inspectoria, registrando su estado. Se entrega al apoderado personalmente el mismo dia.</li><li><strong>Registro:</strong> Se registra la falta en la hoja de vida. Si se repite, se cita al apoderado.</li><li><strong>Uso pedagogico:</strong> El uso esta permitido cuando el docente lo solicita explicitamente con fines pedagogicos.</li></ol></div></div>
+
+  <div class="proto" onclick="togP(this)"><div class="phdr"><div class="pico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div><div class="pinfo"><h3>Reconocimiento de identidad de genero - estudiantes trans</h3><p>Ordinario N.768 Superintendencia de Educacion</p></div><svg class="parrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="pbody"><span class="pcat ci">Inclusion y diversidad</span><ol class="steps"><li><strong>Solicitud:</strong> El estudiante o su familia comunica al establecimiento la identidad de genero y los nombres/pronombres con que desea ser reconocido.</li><li><strong>Reconocimiento institucional:</strong> Se actualiza el nombre social en registros internos y se comunica al equipo docente.</li><li><strong>Medidas de inclusion:</strong> Uso de banios y espacios acordes a la identidad de genero, uniforme preferido y no discriminacion en actividades.</li><li><strong>Apoyo psicosocial:</strong> El equipo de convivencia acompana al estudiante y su familia en el proceso.</li><li><strong>Prevencion:</strong> Acciones formativas con el curso y la comunidad para promover el respeto y la inclusion.</li></ol></div></div>
+
+  <div class="proto" onclick="togP(this)"><div class="phdr"><div class="pico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><div class="pinfo"><h3>Mas protocolos disponibles para descarga</h3><p>Inclusion escolar, Diabetes, DEC, TEA, Violencia de genero, Vulneracion de derechos y mas</p></div><svg class="parrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="pbody"><span class="pcat cg2">Ver documentos completos</span><ul style="padding-left:18px;font-size:14px;color:var(--txt);line-height:1.9"><li>Protocolo de Inclusion Escolar</li><li>Protocolo de Diabetes Tipo 1</li><li>Protocolo de Desregulacion Emocional y Conductual (DEC)</li><li>Protocolo para estudiantes con TEA</li><li>Protocolo de Violencia de Genero</li><li>Protocolo de Vulneracion de Derechos de Estudiantes</li><li>Protocolo ante Eventuales Delitos</li><li>Protocolo de Proceso de Muda (Parvularia)</li><li>Protocolo de Apoyo a Actividades de la Vida Diaria</li><li>Protocolo de Accidentes Escolares</li><li>Protocolo de Salud Mental</li></ul><a class="ddl" href="#" onclick="nav(&apos;documentos&apos;);return false" style="margin-top:14px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>Ir a Documentos</a></div></div>
+</section>
+
+<section class="sec" id="documentos">
+  <div class="shdr"><div class="stag">Documentos institucionales</div><h2 class="stitle">Documentos y planes</h2></div>
+  <div class="dnote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span>Para actualizar un documento, sube el nuevo PDF a la carpeta <strong>docs/</strong> del repositorio GitHub con el mismo nombre. El boton de descarga apunta automaticamente a la version actualizada.</span></div>
+  <p class="dstit">Reglamentos internos y normativos</p>
+  <div class="dgrid">
+    <div class="dcard"><div class="dico ir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><h3>RICE 2026</h3><small>Reglamento Interno de Convivencia Escolar con Ley 21.809</small><a class="ddl" href="docs/RICE_San_Agustin_2026.pdf" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Descargar PDF</a></div>
+    <div class="dcard"><div class="dico ir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><h3>RICE Educacion Parvularia 2026</h3><small>Reglamento interno adaptado para Pre-Kinder y Kinder</small><a class="ddl" href="docs/RICE_Parvularia_2026.pdf" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Descargar PDF</a></div>
+    <div class="dcard"><div class="dico ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><h3>Reglamento de Evaluacion 2025</h3><small>Decreto 67/2018 - normas de calificacion y promocion</small><a class="ddl" href="docs/Reglamento_Evaluacion_2025.pdf" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Descargar PDF</a></div>
+    <div class="dcard"><div class="dico ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><h3>Reglamento CGE 2026</h3><small>Reglamento del Consejo General Escolar</small><a class="ddl" href="docs/Reglamento_CGE_2026.pdf" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Descargar PDF</a></div>
+    <div class="dcard"><div class="dico ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><h3>Reglamento Fundacion Serra 2024</h3><small>Reglamento Interno Fundacion Educacional Serra</small><a class="ddl" href="docs/Reglamento_Fundacion_Serra_2024.pdf" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Descargar PDF</a></div>
+    <div class="dcard"><div class="dico ir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><h3>PISE 2026</h3><small>Plan Integral de Seguridad Escolar - emergencias y evacuacion</small><a class="ddl" href="docs/PISE_San_Agustin_2026.pdf" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Descargar PDF</a></div>
+  </div>
+  <p class="dstit">Planes institucionales</p>
+  <div class="dgrid">
+    <div class="dcard"><div class="dico ig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div><h3>Plan de Gestion de Convivencia 2026</h3><small>Plan anual de convivencia escolar</small><a class="ddl" href="docs/Plan_Gestion_Convivencia_2026.pdf" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Descargar PDF</a></div>
+    <div class="dcard"><div class="dico ig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div><h3>Plan de Orientacion 2026</h3><small>OA por nivel y acciones socioemocionales</small><a class="ddl" href="docs/Plan_Orientacion_2026.pdf" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Descargar PDF</a></div>
+    <div class="dcard"><div class="dico ig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div><h3>Plan de Formacion Ciudadana 2026</h3><small>Ley 20.911 - Ley 21.675</small><a class="ddl" href="docs/Plan_Formacion_Ciudadana_2026.pdf" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Descargar PDF</a></div>
+    <div class="dcard"><div class="dico ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div><h3>Plan de Afectividad y Sexualidad 2026</h3><small>Educacion integral en afectividad y sexualidad</small><a class="ddl" href="docs/Plan_Afectividad_Sexualidad_2026.pdf" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Descargar PDF</a></div>
+    <div class="dcard"><div class="dico ig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div><h3>Plan de Vida Saludable 2026</h3><small>Promocion de habitos saludables y bienestar integral</small><a class="ddl" href="docs/Plan_Vida_Saludable_2026.pdf" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Descargar PDF</a></div>
+    <div class="dcard"><div class="dico ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div><h3>Plan Local de Formacion Docente</h3><small>CPEIP-MINEDUC 2025 - Ley 21.625</small><a class="ddl" href="docs/PLFDP_2026.pdf" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Descargar PDF</a></div>
+  </div>
+</section>
+
+<section class="sec" id="denuncia">
+  <div class="dhero">
+    <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(201,168,76,.22);color:#f0d080;font-size:11px;font-weight:700;padding:4px 11px;border-radius:20px;margin-bottom:14px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Canal oficial - Ley N. 21.809</div>
+    <h2>Canal de denuncia confidencial</h2>
+    <p>Cualquier integrante de la comunidad educativa puede reportar situaciones de maltrato, acoso, violencia o vulneracion de derechos. Tu identidad esta protegida.</p>
+    <div class="dgar">
+      <div class="dg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><h4>Confidencial</h4><p>Tu identidad no sera revelada sin tu consentimiento expreso.</p></div>
+      <div class="dg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><h4>Respuesta oportuna</h4><p>El Encargado de Convivencia responde dentro de los plazos legales.</p></div>
+      <div class="dg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><h4>Sin represalia</h4><p>Prohibido cualquier tipo de represalia contra quien denuncia.</p></div>
+    </div>
+    <a href="REEMPLAZAR_URL_FORMULARIO" target="_blank" class="dbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42C1.58 2.54 2.19 1.8 3.07 1.69h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 16.92z"/></svg>Acceder al formulario de denuncia</a>
+  </div>
+  <div class="dinfo"><h3>Que puedes reportar?</h3><ul>
+    <li>Maltrato fisico, verbal o psicologico entre estudiantes o de adultos hacia estudiantes</li>
+    <li>Acoso escolar (bullying) o ciberbullying, sexting, grooming</li>
+    <li>Situaciones de abuso o vulneracion de derechos de ninos, ninas y adolescentes</li>
+    <li>Conductas inapropiadas de adultos hacia estudiantes</li>
+    <li>Acoso o violencia laboral (Ley Karin) entre funcionarios</li>
+    <li>Violencia de genero o discriminacion por identidad u orientacion sexual</li>
+    <li>Consumo o trafico de drogas en el establecimiento</li>
+    <li>Cualquier otra situacion que afecte la convivencia o seguridad escolar</li>
+  </ul></div>
+  <div class="dcont"><strong>Contacto directo para situaciones urgentes:</strong> <a href="mailto:convivenciasanagustin@fundacionserra.cl" style="color:var(--azul);font-weight:600">convivenciasanagustin@fundacionserra.cl</a></div>
+</section>
+
+<section class="sec" id="pise">
+  <div class="shdr"><div class="stag">Seguridad escolar</div><h2 class="stitle">PISE - Plan Integral de Seguridad Escolar</h2><p class="sdesc">Protocolo de prevencion, respuesta y evacuacion ante emergencias que puedan afectar a la comunidad educativa.</p></div>
+  <div class="pblock"><h3>Que es el PISE?</h3><p>El Plan Integral de Seguridad Escolar define los procedimientos ante: <strong>sismos, tsunamis, incendios, fugas de gas, emergencias medicas, accidentes escolares y situaciones de violencia grave o amenaza</strong>. Su conocimiento involucra a toda la comunidad educativa.</p></div>
+  <div class="pblock"><h3>Zonas de seguridad del establecimiento</h3><div class="zgrid"><div class="zona"><h4>Zona 1</h4><p>Estacionamiento - Salas 16,17,18,19, Pre-Kinder y administracion</p></div><div class="zona"><h4>Zona 2</h4><p>Frontis del colegio - Salas 1,2,3,7,8,9,10,14,15 y casino</p></div><div class="zona"><h4>Zona 3</h4><p>Sector Pampa - Salas 4,5,6,11,12,13,20, sala de profesores y granja</p></div><div class="zona"><h4>Zona 4</h4><p>Entrada del Gimnasio</p></div></div></div>
+  <div class="pblock"><h3>Areas de riesgo identificadas</h3><ul><li>Laboratorio de ciencias (reactivos y sustancias quimicas)</li><li>Bodega de materiales de aseo (cloro, Cif y otros toxicos)</li><li>Instalaciones de gas (casino, estufas, calefon, sector Pre-Kinder)</li><li>Tablero general de electricidad</li></ul></div>
+  <div class="pblock"><h3>Roles en emergencia</h3><ul><li><strong>Pamela Barrios (Directora):</strong> Coordina la respuesta general. Comunica a Fundacion Serra y al SLEP Llanquihue.</li><li><strong>Dania Tobar (Inspectora General):</strong> Control de accesos y coordinacion con Carabineros, Bomberos y SAMU.</li><li><strong>Docentes jefes de evacuacion:</strong> Conducen la evacuacion de sus salas a la zona de seguridad asignada.</li><li><strong>Pedro Cornejo (Encargado de Convivencia):</strong> Apoyo emocional, registro y comunicacion con familias.</li></ul></div>
+  <div style="margin-top:18px"><a class="ddl" href="docs/PISE_San_Agustin_2026.pdf" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Descargar PISE completo en PDF</a></div>
+</section>
+
+</main>
+<script>
+function nav(id){
+  document.querySelectorAll(".sec").forEach(function(s){s.classList.remove("active")});
+  document.querySelectorAll(".na").forEach(function(n){n.classList.remove("active")});
+  var s=document.getElementById(id);
+  var n=document.querySelector("[data-s='"+id+"']");
+  if(s)s.classList.add("active");
+  if(n)n.classList.add("active");
+  window.scrollTo(0,0);
+  closeSb();
+}
+document.querySelectorAll(".na").forEach(function(a){
+  a.addEventListener("click",function(e){e.preventDefault();nav(this.dataset.s)});
+});
+function togF(el){el.classList.toggle("open")}
+function togP(el){el.classList.toggle("open")}
+function buscar(){
+  var q=document.getElementById("sbuscar").value.toLowerCase();
+  var items=document.querySelectorAll(".falta");
+  var v=0;
+  items.forEach(function(item){
+    var t=(item.dataset.k+" "+item.querySelector(".ftxt").textContent).toLowerCase();
+    if(!q||t.includes(q)){item.style.display="";v++}else{item.style.display="none"}
+  });
+  document.getElementById("nores").style.display=v===0?"block":"none";
+}
+function filtrar(tipo,chip){
+  document.querySelectorAll(".chip").forEach(function(c){c.classList.remove("sel")});
+  chip.classList.add("sel");
+  document.querySelectorAll(".falta").forEach(function(item){
+    item.style.display=(tipo==="all"||item.dataset.t===tipo)?"":"none";
+  });
+  document.getElementById("sbuscar").value="";
+  document.getElementById("nores").style.display="none";
+}
+function tab(id,btn){
+  document.querySelectorAll(".tbtn").forEach(function(b){b.classList.remove("active")});
+  document.querySelectorAll(".tpane").forEach(function(t){t.classList.remove("active")});
+  btn.classList.add("active");
+  document.getElementById("tp-"+id).classList.add("active");
+}
+function closeSb(){
+  document.getElementById("sidebar").classList.remove("open");
+  document.getElementById("ovl").classList.remove("show");
+}
+document.getElementById("ham").addEventListener("click",function(){
+  document.getElementById("sidebar").classList.toggle("open");
+  document.getElementById("ovl").classList.toggle("show");
+});
+document.getElementById("ovl").addEventListener("click",closeSb);
+</script>
+</body>
+</html>
